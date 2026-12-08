@@ -5,13 +5,13 @@ from embedding_service import generate_embedding
 from vector_store import search_embeddings
 import time
 from google.genai import errors
-
+import streamlit as st
 
 load_dotenv()
 
-client = genai.Client(
-    api_key=os.getenv("GEMINI_API_KEY")
-)
+api_key = st.secrets.get("GEMINI_API_KEY") or os.getenv("GEMINI_API_KEY")
+
+client = genai.Client(api_key=api_key)
 
 def search_relevant_products(question, top_k=3):
 
