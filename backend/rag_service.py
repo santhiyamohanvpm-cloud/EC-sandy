@@ -12,6 +12,7 @@ load_dotenv()
 api_key = st.secrets.get("GEMINI_API_KEY") or os.getenv("GEMINI_API_KEY")
 
 client = genai.Client(api_key=api_key)
+print("GEMINI API KEY LOADED:", bool(api_key))
 
 def search_relevant_products(question, top_k=3):
 
